@@ -13,6 +13,13 @@ connectDB()
 app.use(express.json())
 app.use(express.urlencoded())
 
+// Home Route
+app.get("/", (req, res) => {
+  res.json({
+    msg : "Welcome to Blog API 🚀"
+  })
+});
+
 // blog_routes
 app.use("/api/blogs/" ,require("./routes/blogroutes"))
 
