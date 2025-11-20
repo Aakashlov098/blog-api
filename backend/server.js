@@ -1,0 +1,24 @@
+const express = require('express')
+const connectDB = require('./config/dbconfig')
+require("dotenv").config()
+
+
+
+const app = express()
+const PORT = process.env.PORT || 5000
+// db connection
+connectDB()
+
+// body parser middleware
+app.use(express.json())
+app.use(express.urlencoded())
+
+// blog_routes
+app.use("/api/blogs/" ,require("./routes/blogroutes"))
+
+// Auth_Routes
+app.use("/api/auth/", require("./routes/userRoutes"))
+
+app.listen(PORT, ()=>{
+    console.log(`server is running = ${PORT}`)
+})
