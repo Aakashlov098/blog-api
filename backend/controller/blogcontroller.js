@@ -41,6 +41,7 @@ const adddata = async (req, res) => {
     author,
     user: req.user._id,
     name: req.user,
+    blogImage : req.file.path
   });
 
   if (!newBlog) {

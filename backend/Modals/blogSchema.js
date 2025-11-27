@@ -24,6 +24,10 @@ const BlogSchema = mongoose.Schema({
     },
     name: {
         type: String
+    },
+    blogImage : {
+        type : String,
+        required : true
     }
 },
 {

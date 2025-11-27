@@ -6,6 +6,8 @@ const registerUser = async(req,res)=> {
     // check if all fileds are filled
     const {name , email, password} = req.body 
 
+    console.log(req.body)
+
     if(!name || !email || !password){
         res.status(400),
         res.json({
@@ -27,7 +29,7 @@ const registerUser = async(req,res)=> {
         })
     }
 
-    // create user
+    // create user 
 
     const newUser = await user.create({name,email,password : hashedPassword})
 

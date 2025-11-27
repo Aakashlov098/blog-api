@@ -1,6 +1,7 @@
 const express = require('express')
 const { getdata, adddata, deletedata, updatedata, getDataByid } = require('../controller/blogcontroller')
 const protect = require('../middleware/authMiddleware')
+const upload = require('../middleware/imageMiddleware')
 
 const router = express.Router()
 // method : get
@@ -16,7 +17,7 @@ router.get("/:id",getDataByid)
 // method : post
 // Desc :  add Blogs
 //Endpoint : /api/blogs/
-router.post("/",protect,adddata)
+router.post("/",protect,upload.single('blogImage'),adddata)
 
 // method : delete
 // Desc : delete single blog
